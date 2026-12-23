@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10231d"><title>Quang Finance</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#17231e;font:15px system-ui,Arial}
+header{background:#10231d;color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
+h1{font-size:23px;margin:0 0 5px}.muted{opacity:.75;font-size:13px}
+main{padding:16px;max-width:760px;margin:auto}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #10231d0b}
+.total{font-size:29px;font-weight:750;margin:7px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:#5c6b63;margin:10px 0 5px}input,select,button{width:100%;padding:12px;border:1px solid #d8e1db;border-radius:10px;font:inherit;background:white}
+button{background:#176b4b;color:white;border:0;font-weight:650;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ee}
+.small{font-size:12px;color:#718078}.green{color:#16804f}.red{color:#c34242}
+</style></head><body>
+<header><h1>Quang Finance</h1><div class="muted">Quản lý tiền bạc gọn nhẹ mỗi ngày</div></header>
+<main>
+<div class="panel"><div class="small">Tổng tiền đang theo dõi</div><div class="total" id="total">0 đ</div><div class="small">Số dư được tính từ số dư đầu kỳ và giao dịch đã nhập</div></div>
+<div class="grid">
+<div class="panel"><div class="small">Tiền mặt</div><b id="cash">0 đ</b></div>
+<div class="panel"><div class="small">MB Bank</div><b id="bank">0 đ</b></div>
+<div class="panel"><div class="small">Ví tài xế</div><b id="driver">0 đ</b></div>
+<div class="panel"><div class="small">Chi tiêu hôm nay</div><b id="today">0 đ</b></div>
+</div>
+<div class="panel"><h3>Ghi giao dịch nhanh</h3>
+<label>Loại giao dịch</label><select id="type"><option value="expense">Chi tiêu</option><option value="income">Thu nhập</option></select>
+<label>Số tiền (VNĐ)</label><input id="amount" type="number" min="1" placeholder="Ví dụ: 35000">
+<label>Nội dung</label><input id="note" placeholder="Ví dụ: Ăn trưa">
+<label>Tài khoản</label><select id="account"><option value="cash">Tiền mặt</option><option value="bank">MB Bank</option><option value="driver">Ví tài xế</option></select>
+<button onclick="addTx()">Lưu giao dịch</button><div id="msg" class="small"></div>
+</div>
+<div class="panel"><h3>Giao dịch gần đây</h3><div id="transactions" class="small">Chưa có giao dịch.</div>
+<button onclick="exportCSV()">Xuất báo cáo CSV</button><button style="background:#64756c" onclick="backup()">Sao lưu dữ liệu JSON</button>
+</div>
+<div class="small" style="text-align:center;padding:12px">Dữ liệu lưu trên thiết bị này. Hãy xuất CSV/JSON định kỳ để sao lưu.</div>
+</main>
+<script>
+const initial={cash:149000,bank:130000,driver:483000};
+let state=JSON.parse(localStorage.getItem('qf_state')||'null')||{balances:{...initial},tx:[]};
+const money=n=>new Intl.NumberFormat('vi-VN').format(n)+' đ';
+function save(){localStorage.setItem('qf_state',JSON.stringify(state));render()}
+function render(){
+ document.getElementById('cash').textContent=money(state.balances.cash);
+ document.getElementById('bank').textContent=money(state.balances.bank);
+ document.getElementById('driver').textContent=money(state.balances.driver);
+ document.getElementById('total').textContent=money(Object.values(state.balances).reduce((a,b)=>a+b,0));
+ const today=new Date().toLocaleDateString('sv-SE');
+ const spent=state.tx.filter(t=>t.type==='expense'&&t.date===today).reduce((a,t)=>a+t.amount,0);
+ document.getElementById('today').textContent=money(spent);
+ document.getElementById('transactions').innerHTML=state.tx.slice(-8).reverse().map(t=>`<div class="row"><span>${t.note||'Giao dịch'}<div class="small">${t.date} · ${t.account}</div></span><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'}${money(t.amount)}</b></div>`).join('')||'Chưa có giao dịch.';
+}
+function addTx(){
+ const amount=Math.round(Number(document.getElementById('amount').value));
+ const type=document.getElementById('type').value, account=document.getElementById('account').value;
+ const note=document.getElementById('note').value.trim();
+ if(!amount||amount<1){document.getElementById('msg').textContent='Nhập số tiền hợp lệ nhé.';return}
+ state.balances[account]+=type==='income'?amount:-amount;
+ state.tx.push({amount,type,account,note,date:new Date().toLocaleDateString('sv-SE'),created:new Date().toISOString()});
+ document.getElementById('amount').value='';document.getElementById('note').value='';
+ document.getElementById('msg').textContent='Đã lưu giao dịch.';save();
+}
+function exportCSV(){
+ const rows=[['date','type','amount','account','note'],...state.tx.map(t=>[t.date,t.type,t.amount,t.account,t.note])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='quang-finance.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='quang-finance-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+render();
+</script></body></html>
