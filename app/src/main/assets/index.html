@@ -1,70 +1,186 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10231d"><title>Quang Finance</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#4b1725"><title>BỂ KHỔ – Tài chính cá nhân</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#17231e;font:15px system-ui,Arial}
-header{background:#10231d;color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
-h1{font-size:23px;margin:0 0 5px}.muted{opacity:.75;font-size:13px}
-main{padding:16px;max-width:760px;margin:auto}.panel{background:white;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #10231d0b}
-.total{font-size:29px;font-weight:750;margin:7px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:13px;color:#5c6b63;margin:10px 0 5px}input,select,button{width:100%;padding:12px;border:1px solid #d8e1db;border-radius:10px;font:inherit;background:white}
-button{background:#176b4b;color:white;border:0;font-weight:650;margin-top:12px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf1ee}
-.small{font-size:12px;color:#718078}.green{color:#16804f}.red{color:#c34242}
-</style></head><body>
-<header><h1>Quang Finance</h1><div class="muted">Quản lý tiền bạc gọn nhẹ mỗi ngày</div></header>
+:root{--wine:#551b2b;--wine2:#713044;--cream:#f8f3eb;--paper:#fffdf9;--ink:#292329;--muted:#82777b;--line:#eee5e1;--green:#287b59;--red:#bd4b55;--gold:#b88942;--shadow:0 8px 26px #3d17200c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:88px}
+header{background:linear-gradient(135deg,#4b1725,#7a3448);color:#fff;padding:24px 19px 28px;border-radius:0 0 27px 27px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:850;letter-spacing:.4px}.tag{font-size:11px;opacity:.76;margin-top:3px}.month{font-size:12px;background:#ffffff1c;border:1px solid #ffffff30;padding:7px 10px;border-radius:20px}
+main{max-width:720px;margin:auto;padding:0 15px}.hero{background:var(--paper);border-radius:20px;padding:19px;margin-top:-13px;position:relative;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:750;text-transform:uppercase}.available{font-size:34px;line-height:1.2;font-weight:850;letter-spacing:-1px;color:var(--wine);margin:8px 0 4px;word-break:break-word}.hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.card{background:var(--paper);border:1px solid #efe7e2;border-radius:17px;padding:14px;box-shadow:var(--shadow);min-width:0}.metric-label{font-size:12px;color:var(--muted);margin-bottom:7px}.metric{font-weight:800;font-size:18px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.wine{color:var(--wine)}
+.section{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 10px}.section h2{font-size:16px;margin:0}.link{border:0;background:none;color:var(--wine2);font-size:12px;font-weight:750;padding:5px;width:auto;margin:0}
+.panel{background:var(--paper);border:1px solid #efe7e2;border-radius:18px;padding:15px;margin:10px 0;box-shadow:var(--shadow)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-title{font-weight:700;font-size:14px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.amount{font-weight:800;white-space:nowrap;font-size:14px}
+label{display:block;font-size:12px;color:#6e6268;font-weight:650;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #e5d9d5;border-radius:12px;padding:12px 13px;font:inherit;background:#fffdfa;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#a96c7c;box-shadow:0 0 0 3px #a96c7c18}
+button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:750;background:var(--wine);color:white;width:100%;margin-top:10px}
+button.secondary{background:#f1e8e5;color:var(--wine)}button.ghost{background:transparent;color:var(--wine);border:1px solid #e7d7d9}button.danger{background:#f9e9e9;color:#a63b45}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btnrow button{margin-top:10px}
+.quick{display:flex;gap:8px;align-items:center}.quick input{min-width:0}.quick button{width:auto;min-width:82px;margin:0}
+.progress{height:9px;background:#eee6e2;border-radius:20px;overflow:hidden;margin:10px 0 6px}.bar{height:100%;background:linear-gradient(90deg,#9c596b,#551b2b);border-radius:20px}
+.pill{display:inline-block;font-size:10px;font-weight:750;padding:5px 8px;border-radius:20px;background:#f2e8e8;color:var(--wine)}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 8px}
+.tab{display:none}.tab.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{margin:0;background:transparent;color:#887b80;padding:7px 2px;font-size:10px;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+nav button.active{color:var(--wine);background:#f5ecec}nav .ico{font-size:19px;line-height:1}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.warning{background:#fff4e4;border:1px solid #f0dfc2;color:#76541e;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.5}
+.good{background:#edf6f0;border:1px solid #d9eadf;color:#286348;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.5}
+.modal{position:fixed;inset:0;background:#1c1117a8;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:var(--cream);border-radius:22px;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheethead h3{margin:0}.close{width:auto;margin:0;background:#eee4e2;color:var(--wine);padding:7px 12px}
+.smallcaps{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}
+@media(min-width:600px){body{padding-bottom:20px}nav{position:sticky;max-width:720px;margin:20px auto;border:1px solid var(--line);border-radius:16px}.hero{margin-top:16px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">BỂ KHỔ</div><div class="tag">Biết tiền đi đâu. Sống thoải mái hơn.</div></div><div class="month" id="monthLabel"></div></div></header>
 <main>
-<div class="panel"><div class="small">Tổng tiền đang theo dõi</div><div class="total" id="total">0 đ</div><div class="small">Số dư được tính từ số dư đầu kỳ và giao dịch đã nhập</div></div>
-<div class="grid">
-<div class="panel"><div class="small">Tiền mặt</div><b id="cash">0 đ</b></div>
-<div class="panel"><div class="small">MB Bank</div><b id="bank">0 đ</b></div>
-<div class="panel"><div class="small">Ví tài xế</div><b id="driver">0 đ</b></div>
-<div class="panel"><div class="small">Chi tiêu hôm nay</div><b id="today">0 đ</b></div>
-</div>
-<div class="panel"><h3>Ghi giao dịch nhanh</h3>
-<label>Loại giao dịch</label><select id="type"><option value="expense">Chi tiêu</option><option value="income">Thu nhập</option></select>
-<label>Số tiền (VNĐ)</label><input id="amount" type="number" min="1" placeholder="Ví dụ: 35000">
-<label>Nội dung</label><input id="note" placeholder="Ví dụ: Ăn trưa">
-<label>Tài khoản</label><select id="account"><option value="cash">Tiền mặt</option><option value="bank">MB Bank</option><option value="driver">Ví tài xế</option></select>
-<button onclick="addTx()">Lưu giao dịch</button><div id="msg" class="small"></div>
-</div>
-<div class="panel"><h3>Giao dịch gần đây</h3><div id="transactions" class="small">Chưa có giao dịch.</div>
-<button onclick="exportCSV()">Xuất báo cáo CSV</button><button style="background:#64756c" onclick="backup()">Sao lưu dữ liệu JSON</button>
-</div>
-<div class="small" style="text-align:center;padding:12px">Dữ liệu lưu trên thiết bị này. Hãy xuất CSV/JSON định kỳ để sao lưu.</div>
+<section id="tab-home" class="tab active">
+ <div class="hero"><div class="eyebrow">Tiền khả dụng để chi tiêu</div><div class="available" id="available">0 đ</div><div class="hint" id="availableHint">Số dư sau khi trừ các khoản đã dành riêng</div></div>
+ <div class="grid">
+  <div class="card"><div class="metric-label">Thu tháng này</div><div class="metric green" id="monthIncome">0 đ</div></div>
+  <div class="card"><div class="metric-label">Chi tháng này</div><div class="metric red" id="monthExpense">0 đ</div></div>
+  <div class="card"><div class="metric-label">Tổng số dư</div><div class="metric" id="totalBalance">0 đ</div></div>
+  <div class="card"><div class="metric-label">Sắp phải thanh toán</div><div class="metric" id="dueTotal">0 đ</div></div>
+ </div>
+ <div id="budgetCard" class="panel"></div>
+ <div class="section"><h2>Tiền đang ở đâu?</h2><button class="link" onclick="showTab('accounts')">Chi tiết</button></div>
+ <div class="panel" id="accountSummary"></div>
+ <div class="section"><h2>Giao dịch gần đây</h2><button class="link" onclick="showTab('transactions')">Xem tất cả</button></div>
+ <div class="panel" id="recentTransactions"></div>
+ <div class="section"><h2>Nhắc mày một chút</h2></div><div class="panel" id="insight"></div>
+</section>
+
+<section id="tab-transactions" class="tab">
+ <div class="section"><h2>Giao dịch</h2><span class="pill" id="txCount">0 giao dịch</span></div>
+ <div class="panel">
+  <div class="smallcaps">Ghi nhanh bằng lời</div>
+  <label>Ví dụ: Ăn sáng 35k, cà phê 25k, đổ xăng 50k</label>
+  <textarea id="quickText" rows="2" placeholder="Hôm nay mày đã tiêu gì?"></textarea>
+  <button onclick="previewQuick()">Phân tích giao dịch</button>
+  <div class="note" style="margin-top:7px">Bản này phân tích câu nhập ngay trên máy, không gửi dữ liệu tài chính lên máy chủ.</div>
+ </div>
+ <div class="panel">
+  <h3 style="margin:0 0 5px">Thêm giao dịch</h3>
+  <div class="grid" style="margin-bottom:0">
+   <div><label>Loại</label><select id="txType"><option value="expense">Chi tiêu</option><option value="income">Thu nhập</option></select></div>
+   <div><label>Số tiền (đ)</label><input id="txAmount" type="number" min="1" inputmode="numeric" placeholder="35000"></div>
+  </div>
+  <label>Nội dung</label><input id="txNote" placeholder="Ăn trưa, lương...">
+  <div class="grid" style="margin-bottom:0">
+   <div><label>Danh mục</label><select id="txCategory"></select></div>
+   <div><label>Tài khoản</label><select id="txAccount"></select></div>
+  </div>
+  <button onclick="addTransaction()">Lưu giao dịch</button><div class="note" id="txMessage"></div>
+ </div>
+ <div class="section"><h2>Lịch sử</h2></div><div class="panel" id="allTransactions"></div>
+</section>
+
+<section id="tab-accounts" class="tab">
+ <div class="section"><h2>Tài khoản của tao</h2></div>
+ <div class="panel"><div class="metric-label">Tổng tiền đang theo dõi</div><div class="available" style="font-size:29px" id="accountTotal">0 đ</div><div id="accountList"></div></div>
+ <div class="panel"><h3 style="margin:0">Thêm tài khoản</h3><label>Tên tài khoản</label><input id="newAccountName" placeholder="Ví dụ: Tiền mặt, MoMo..."><label>Số dư hiện tại (đ)</label><input id="newAccountBalance" type="number" inputmode="numeric" placeholder="0"><button onclick="addAccount()">Thêm tài khoản</button></div>
+ <div class="panel"><h3 style="margin:0">Chuyển tiền nội bộ</h3><div class="note">Chuyển giữa các tài khoản không được tính là thu nhập hay chi tiêu.</div><label>Từ tài khoản</label><select id="transferFrom"></select><label>Đến tài khoản</label><select id="transferTo"></select><label>Số tiền (đ)</label><input id="transferAmount" type="number" inputmode="numeric" placeholder="100000"><button onclick="transferMoney()">Xác nhận chuyển tiền</button></div>
+</section>
+
+<section id="tab-plans" class="tab">
+ <div class="section"><h2>Kế hoạch tiền bạc</h2></div>
+ <div class="panel"><h3 style="margin:0">Ngân sách tháng</h3><div class="note">Đặt mức chi tiêu tối đa phù hợp với mày. Đây là lời nhắc, không phải lệnh cấm tiêu tiền.</div><label>Ngân sách chi tiêu tháng (đ)</label><input id="budgetInput" type="number" inputmode="numeric" placeholder="Ví dụ: 4000000"><label>Ngày nhận lương dự kiến</label><input id="paydayInput" type="number" min="1" max="31" placeholder="Ví dụ: 5"><button onclick="saveSettings()">Lưu kế hoạch</button></div>
+ <div class="section"><h2>Khoản phải thanh toán</h2></div>
+ <div class="panel"><h3 style="margin:0">Thêm khoản phải trả</h3><label>Tên khoản</label><input id="billName" placeholder="Tiền trọ, tiền điện, trả nợ..."><label>Số tiền còn phải trả (đ)</label><input id="billAmount" type="number" inputmode="numeric" placeholder="1700000"><label>Ngày đến hạn</label><input id="billDue" type="date"><button onclick="addBill()">Thêm khoản phải trả</button></div>
+ <div class="panel" id="billList"></div>
+ <div class="section"><h2>Mục tiêu tiết kiệm</h2></div>
+ <div class="panel"><h3 style="margin:0">Tạo mục tiêu</h3><label>Tên mục tiêu</label><input id="goalName" placeholder="Đà Lạt, Tết, quỹ dự phòng..."><label>Số tiền mục tiêu (đ)</label><input id="goalTarget" type="number" inputmode="numeric" placeholder="2500000"><label>Đã dành riêng (đ)</label><input id="goalSaved" type="number" inputmode="numeric" placeholder="0"><button onclick="addGoal()">Tạo mục tiêu</button></div>
+ <div class="panel" id="goalList"></div>
+</section>
+
+<section id="tab-settings" class="tab">
+ <div class="section"><h2>Cài đặt & dữ liệu</h2></div>
+ <div class="panel"><h3 style="margin:0">Sao lưu dữ liệu</h3><p class="note">Xuất toàn bộ số dư, giao dịch, khoản phải trả, mục tiêu và cài đặt thành file JSON.</p><button onclick="backupJSON()">Sao lưu JSON</button><button class="secondary" onclick="exportCSV()">Xuất giao dịch CSV</button></div>
+ <div class="panel"><h3 style="margin:0">Khôi phục dữ liệu</h3><p class="note">Chọn file JSON đã sao lưu từ BỂ KHỔ. Dữ liệu hiện tại sẽ được thay bằng bản sao lưu sau khi xác nhận.</p><input id="restoreFile" type="file" accept=".json,application/json"><button class="danger" onclick="restoreJSON()">Khôi phục từ JSON</button></div>
+ <div class="panel"><h3 style="margin:0">Thông tin ứng dụng</h3><div class="row"><span>Phiên bản</span><b>2.0.0</b></div><div class="row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><p class="note">BỂ KHỔ không kết nối ngân hàng và không tự thực hiện thanh toán. Hãy sao lưu định kỳ và giữ file JSON ở nơi an toàn.</p></div>
+</section>
 </main>
+<nav>
+<button class="active" data-tab="home" onclick="showTab('home')"><span class="ico">⌂</span>Tổng quan</button>
+<button data-tab="transactions" onclick="showTab('transactions')"><span class="ico">↕</span>Giao dịch</button>
+<button data-tab="plans" onclick="showTab('plans')"><span class="ico">◎</span>Kế hoạch</button>
+<button data-tab="settings" onclick="showTab('settings')"><span class="ico">☷</span>Khác</button>
+</nav>
+<div class="modal" id="quickModal"><div class="sheet"><div class="sheethead"><h3>Xác nhận giao dịch</h3><button class="close" onclick="closeModal()">Đóng</button></div><p class="note">Kiểm tra lại nội dung và số tiền trước khi lưu.</p><div id="quickPreview"></div><button onclick="saveQuick()">Xác nhận và lưu</button></div></div>
 <script>
-const initial={cash:149000,bank:130000,driver:483000};
-let state=JSON.parse(localStorage.getItem('qf_state')||'null')||{balances:{...initial},tx:[]};
-const money=n=>new Intl.NumberFormat('vi-VN').format(n)+' đ';
-function save(){localStorage.setItem('qf_state',JSON.stringify(state));render()}
+const KEY='qf_state';
+const CATS=['Ăn uống','Nhà ở','Đi lại','Hóa đơn','Mua sắm','Sức khỏe','Học tập/công việc','Giải trí/hẹn hò','Gia đình','Trả nợ','Lương','Thu nhập phụ','Khác'];
+const ACCOUNT_LABELS={cash:'Tiền mặt',bank:'MB Bank',driver:'Ví tài xế'};
+const fmt=n=>new Intl.NumberFormat('vi-VN').format(Math.round(Number(n)||0))+' đ';
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const monthKey=()=>today().slice(0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fresh(){return {version:2,balances:{cash:149000,bank:130000,driver:483000},accounts:[{id:'cash',name:'Tiền mặt'},{id:'bank',name:'MB Bank'},{id:'driver',name:'Ví tài xế'}],tx:[],bills:[],goals:[],settings:{monthlyBudget:0,payday:5}}}
+function migrate(x){
+ const d=fresh(); if(!x||typeof x!=='object')return d;
+ const s={...d,...x};s.balances={...d.balances,...(x.balances||{})};s.tx=Array.isArray(x.tx)?x.tx:[];s.bills=Array.isArray(x.bills)?x.bills:[];s.goals=Array.isArray(x.goals)?x.goals:[];s.settings={...d.settings,...(x.settings||{})};
+ s.accounts=Array.isArray(x.accounts)&&x.accounts.length?x.accounts:d.accounts;
+ for(const a of s.accounts)if(!(a.id in s.balances))s.balances[a.id]=0;
+ s.tx=s.tx.map(t=>({...t,id:t.id||uid(),category:t.category||guessCategory(t.note||'',t.type),account:t.account||'cash'}));
+ return s;
+}
+let state;try{state=migrate(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){state=fresh()}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function sumBalances(){return Object.values(state.balances).reduce((a,b)=>a+(Number(b)||0),0)}
+function monthTx(type){return state.tx.filter(t=>String(t.date||'').startsWith(monthKey())&&(!type||t.type===type))}
+function totalBills(){return state.bills.reduce((a,b)=>a+Math.max(0,(Number(b.amount)||0)-(Number(b.paid)||0)),0)}
+function reservedGoals(){return state.goals.reduce((a,g)=>a+Math.max(0,Number(g.saved)||0),0)}
+function available(){return sumBalances()-totalBills()-reservedGoals()}
+function accountName(id){return state.accounts.find(a=>a.id===id)?.name||ACCOUNT_LABELS[id]||id}
+function guessCategory(note,type){const s=String(note).toLowerCase();if(type==='income')return /lương/.test(s)?'Lương':'Thu nhập phụ';if(/trọ|thuê nhà/.test(s))return'Nhà ở';if(/xăng|grab|xe|gửi xe/.test(s))return'Đi lại';if(/điện|nước|wifi|internet|điện thoại/.test(s))return'Hóa đơn';if(/phở|cơm|ăn|bún|cafe|cà phê|trà sữa|bánh/.test(s))return'Ăn uống';if(/nợ|trả góp/.test(s))return'Trả nợ';return'Khác'}
+function renderSelects(){const opts=state.accounts.map(a=>'<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>').join('');['txAccount','transferFrom','transferTo'].forEach(id=>document.getElementById(id).innerHTML=opts);document.getElementById('txCategory').innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('')}
 function render(){
- document.getElementById('cash').textContent=money(state.balances.cash);
- document.getElementById('bank').textContent=money(state.balances.bank);
- document.getElementById('driver').textContent=money(state.balances.driver);
- document.getElementById('total').textContent=money(Object.values(state.balances).reduce((a,b)=>a+b,0));
- const today=new Date().toLocaleDateString('sv-SE');
- const spent=state.tx.filter(t=>t.type==='expense'&&t.date===today).reduce((a,t)=>a+t.amount,0);
- document.getElementById('today').textContent=money(spent);
- document.getElementById('transactions').innerHTML=state.tx.slice(-8).reverse().map(t=>`<div class="row"><span>${t.note||'Giao dịch'}<div class="small">${t.date} · ${t.account}</div></span><b class="${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'}${money(t.amount)}</b></div>`).join('')||'Chưa có giao dịch.';
+ document.getElementById('monthLabel').textContent=new Date().toLocaleDateString('vi-VN',{month:'long',year:'numeric'});
+ document.getElementById('available').textContent=fmt(available());
+ document.getElementById('availableHint').textContent=available()<0?'Đang thiếu '+fmt(-available())+' sau khi tính các khoản đã dành.':'Đã trừ '+fmt(totalBills())+' khoản phải trả và '+fmt(reservedGoals())+' tiền dành riêng.';
+ document.getElementById('totalBalance').textContent=fmt(sumBalances());
+ document.getElementById('monthIncome').textContent=fmt(monthTx('income').reduce((a,t)=>a+t.amount,0));
+ document.getElementById('monthExpense').textContent=fmt(monthTx('expense').reduce((a,t)=>a+t.amount,0));
+ document.getElementById('dueTotal').textContent=fmt(totalBills());
+ document.getElementById('accountSummary').innerHTML=state.accounts.map(a=>'<div class="row"><span class="row-title">'+esc(a.name)+'</span><b class="amount">'+fmt(state.balances[a.id])+'</b></div>').join('');
+ document.getElementById('accountList').innerHTML=state.accounts.map(a=>'<div class="row"><span class="row-title">'+esc(a.name)+'</span><b class="amount">'+fmt(state.balances[a.id])+'</b></div>').join('');
+ document.getElementById('accountTotal').textContent=fmt(sumBalances());
+ const budget=Number(state.settings.monthlyBudget)||0,spent=monthTx('expense').reduce((a,t)=>a+t.amount,0),pct=budget?Math.min(100,spent/budget*100):0;
+ document.getElementById('budgetCard').innerHTML='<div class="section" style="margin:0"><h2>Ngân sách tháng</h2><span class="pill">'+(budget?Math.round(spent/budget*100)+'%':'Chưa đặt')+'</span></div>'+(budget?'<div class="row"><span class="sub">Đã chi / ngân sách</span><b class="amount">'+fmt(spent)+' / '+fmt(budget)+'</b></div><div class="progress"><div class="bar" style="width:'+pct+'%"></div></div><div class="note">'+(spent>budget?'Đã vượt ngân sách '+fmt(spent-budget)+'. Xem lại các khoản còn lại nhé.':'Còn '+fmt(budget-spent)+' trong ngân sách tháng.')+'</div>':'<p class="note">Chưa có ngân sách. Vào Kế hoạch để đặt mức phù hợp với mày.</p>');
+ const txHtml=listTx(state.tx.slice().sort((a,b)=>(b.created||b.date||'').localeCompare(a.created||a.date||'')));
+ document.getElementById('recentTransactions').innerHTML=txHtml.slice(0,5)||'<div class="empty">Chưa có giao dịch nào.</div>';
+ document.getElementById('allTransactions').innerHTML=txHtml||'<div class="empty">Chưa có giao dịch nào.</div>';
+ document.getElementById('txCount').textContent=state.tx.length+' giao dịch';
+ document.getElementById('billList').innerHTML=state.bills.length?state.bills.map(b=>{const left=Math.max(0,b.amount-b.paid);return '<div class="row"><div><div class="row-title">'+esc(b.name)+'</div><div class="sub">Hạn '+esc(b.due||'Chưa đặt')+' · Còn '+fmt(left)+'</div></div><div><b class="amount">'+fmt(b.amount)+'</b>'+(left?'<button class="link" onclick="payBill(\''+b.id+'\')">Đánh dấu đã trả</button>':'<span class="pill">Đã xong</span>')+'</div></div>'}).join(''):'<div class="empty">Chưa có khoản phải trả. Thêm tiền trọ, hóa đơn hoặc khoản nợ để BỂ KHỔ nhắc mày.</div>';
+ document.getElementById('goalList').innerHTML=state.goals.length?state.goals.map(g=>{const p=g.target?Math.min(100,g.saved/g.target*100):0;return '<div class="row"><div style="flex:1"><div class="row-title">'+esc(g.name)+'</div><div class="sub">'+fmt(g.saved)+' / '+fmt(g.target)+' · còn '+fmt(Math.max(0,g.target-g.saved))+'</div><div class="progress"><div class="bar" style="width:'+p+'%"></div></div></div><b class="amount">'+Math.round(p)+'%</b></div>'}).join(''):'<div class="empty">Chưa có mục tiêu tiết kiệm. Tạo quỹ Đà Lạt, Tết hoặc dự phòng của mày.</div>';
+ const insight=available()<0?'<div class="warning">Các khoản đã dành đang lớn hơn số dư hiện có. Tạm thời hạn chế chi không thiết yếu và kiểm tra lại khoản phải trả/mục tiêu.</div>':totalBills()>0?'<div class="good">Mày đang theo dõi '+state.bills.length+' khoản phải thanh toán. Nhớ cập nhật sau khi trả để số tiền khả dụng chính xác.</div>':'<div class="good">Chưa có khoản phải trả được ghi nhận. Thêm tiền trọ, hóa đơn và nợ đến hạn để BỂ KHỔ tính tiền khả dụng sát hơn.</div>';
+ document.getElementById('insight').innerHTML=insight;
+ document.getElementById('budgetInput').value=state.settings.monthlyBudget||'';document.getElementById('paydayInput').value=state.settings.payday||'';
+ renderSelects();
 }
-function addTx(){
- const amount=Math.round(Number(document.getElementById('amount').value));
- const type=document.getElementById('type').value, account=document.getElementById('account').value;
- const note=document.getElementById('note').value.trim();
- if(!amount||amount<1){document.getElementById('msg').textContent='Nhập số tiền hợp lệ nhé.';return}
- state.balances[account]+=type==='income'?amount:-amount;
- state.tx.push({amount,type,account,note,date:new Date().toLocaleDateString('sv-SE'),created:new Date().toISOString()});
- document.getElementById('amount').value='';document.getElementById('note').value='';
- document.getElementById('msg').textContent='Đã lưu giao dịch.';save();
-}
-function exportCSV(){
- const rows=[['date','type','amount','account','note'],...state.tx.map(t=>[t.date,t.type,t.amount,t.account,t.note])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='quang-finance.csv';a.click();URL.revokeObjectURL(a.href);
-}
-function backup(){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='quang-finance-backup.json';a.click();URL.revokeObjectURL(a.href);
-}
+function listTx(items){return items.map(t=>'<div class="row"><div style="min-width:0"><div class="row-title">'+esc(t.note||t.category||'Giao dịch')+'</div><div class="sub">'+esc(t.date||'')+' · '+esc(t.category||'Khác')+' · '+esc(accountName(t.account))+'</div></div><div style="text-align:right"><div class="amount '+(t.type==='income'?'green':'red')+'">'+(t.type==='income'?'+':'−')+fmt(t.amount)+'</div><button class="link" onclick="deleteTx(\''+t.id+'\')">Hoàn tác</button></div></div>').join('')}
+function showTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById('tab-'+(name==='accounts'?'accounts':name)).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name||(name==='accounts'&&b.dataset.tab==='settings')));window.scrollTo(0,0)}
+function addTransaction(){const amount=Math.round(Number(document.getElementById('txAmount').value)),type=document.getElementById('txType').value,note=document.getElementById('txNote').value.trim(),account=document.getElementById('txAccount').value,category=document.getElementById('txCategory').value;if(!Number.isFinite(amount)||amount<=0){document.getElementById('txMessage').textContent='Nhập số tiền hợp lệ nhé.';return}if(type==='expense'&&state.balances[account]<amount){if(!confirm('Số dư tài khoản này không đủ. Vẫn ghi nhận giao dịch?'))return}state.balances[account]+=(type==='income'?amount:-amount);state.tx.push({id:uid(),amount,type,note,account,category,date:today(),created:new Date().toISOString()});document.getElementById('txAmount').value='';document.getElementById('txNote').value='';document.getElementById('txMessage').textContent='Đã lưu giao dịch.';persist()}
+function deleteTx(id){const t=state.tx.find(x=>x.id===id);if(!t||!confirm('Hoàn tác giao dịch này và điều chỉnh số dư tài khoản?'))return;state.balances[t.account]-=(t.type==='income'?t.amount:-t.amount);state.tx=state.tx.filter(x=>x.id!==id);persist()}
+function addAccount(){const name=document.getElementById('newAccountName').value.trim(),balance=Math.round(Number(document.getElementById('newAccountBalance').value)||0);if(!name)return alert('Nhập tên tài khoản.');const id='a_'+uid();state.accounts.push({id,name});state.balances[id]=balance;document.getElementById('newAccountName').value='';document.getElementById('newAccountBalance').value='';persist()}
+function transferMoney(){const from=document.getElementById('transferFrom').value,to=document.getElementById('transferTo').value,n=Math.round(Number(document.getElementById('transferAmount').value));if(from===to)return alert('Chọn hai tài khoản khác nhau.');if(!n||n<1)return alert('Nhập số tiền hợp lệ.');if(state.balances[from]<n)return alert('Số dư tài khoản nguồn không đủ.');state.balances[from]-=n;state.balances[to]+=n;state.tx.push({id:uid(),amount:n,type:'transfer',account:from,to,note:'Chuyển từ '+accountName(from)+' sang '+accountName(to),category:'Chuyển tiền',date:today(),created:new Date().toISOString()});persist();alert('Đã chuyển tiền nội bộ. Không tính là thu/chi.')}
+function saveSettings(){const budget=Math.max(0,Math.round(Number(document.getElementById('budgetInput').value)||0)),payday=Math.min(31,Math.max(1,Math.round(Number(document.getElementById('paydayInput').value)||1)));state.settings.monthlyBudget=budget;state.settings.payday=payday;persist();alert('Đã lưu kế hoạch.')}
+function addBill(){const name=document.getElementById('billName').value.trim(),amount=Math.round(Number(document.getElementById('billAmount').value)),due=document.getElementById('billDue').value;if(!name||!amount||amount<1)return alert('Nhập tên khoản và số tiền hợp lệ.');state.bills.push({id:uid(),name,amount,paid:0,due});['billName','billAmount','billDue'].forEach(id=>document.getElementById(id).value='');persist()}
+function payBill(id){const b=state.bills.find(x=>x.id===id);if(!b)return;const left=b.amount-b.paid;const raw=prompt('Nhập số tiền đã thanh toán (còn '+fmt(left)+')',String(left));if(raw===null)return;const n=Math.round(Number(raw));if(!n||n<1||n>left)return alert('Số tiền không hợp lệ.');const acc=prompt('Nhập mã tài khoản để trừ tiền: '+state.accounts.map(a=>a.id+' = '+a.name).join('; '),state.accounts[0].id);if(!acc||!(acc in state.balances))return alert('Mã tài khoản không hợp lệ.');b.paid+=n;state.balances[acc]-=n;state.tx.push({id:uid(),amount:n,type:'expense',account:acc,note:'Thanh toán: '+b.name,category:'Hóa đơn',date:today(),created:new Date().toISOString()});persist()}
+function addGoal(){const name=document.getElementById('goalName').value.trim(),target=Math.round(Number(document.getElementById('goalTarget').value)),saved=Math.round(Number(document.getElementById('goalSaved').value)||0);if(!name||!target||target<1||saved<0||saved>target)return alert('Kiểm tra tên, số tiền mục tiêu và số đã dành.');state.goals.push({id:uid(),name,target,saved});['goalName','goalTarget','goalSaved'].forEach(id=>document.getElementById(id).value='');persist()}
+let pendingQuick=[];
+function parseAmount(s){const x=s.toLowerCase().replace(/,/g,'.').trim();const m=x.match(/(\d+(?:\.\d+)?)\s*(k|nghìn|ngan|tr|triệu|trieu)?$/i);if(!m)return 0;let n=Number(m[1]);if(['k','nghìn','ngan'].includes(m[2]))n*=1000;if(['tr','triệu','trieu'].includes(m[2]))n*=1000000;return Math.round(n)}
+function previewQuick(){const raw=document.getElementById('quickText').value.trim();if(!raw)return alert('Nhập các khoản chi trước nhé.');const parts=raw.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);pendingQuick=parts.map(p=>{const amount=parseAmount(p);const note=p.replace(/\s*\d+(?:[.,]\d+)?\s*(?:k|nghìn|ngan|tr|triệu|trieu)?$/i,'').trim();return {amount,note,category:guessCategory(note,'expense'),type:'expense',account:document.getElementById('txAccount').value,date:today(),id:uid(),created:new Date().toISOString()}});if(pendingQuick.some(x=>!x.amount||!x.note)){pendingQuick=[];return alert('Tao chưa hiểu một khoản. Hãy nhập theo dạng “ăn sáng 35k, cà phê 25k”.')}document.getElementById('quickPreview').innerHTML=pendingQuick.map((x,i)=>'<div class="row"><div><b>'+esc(x.note)+'</b><div class="sub">'+esc(x.category)+'</div></div><b class="amount red">'+fmt(x.amount)+'</b></div>').join('')+'<p class="note">Tổng cộng: <b>'+fmt(pendingQuick.reduce((a,x)=>a+x.amount,0))+'</b>. Tài khoản: '+esc(accountName(pendingQuick[0].account))+'</p>';document.getElementById('quickModal').classList.add('show')}
+function saveQuick(){if(!pendingQuick.length)return;const total=pendingQuick.reduce((a,x)=>a+x.amount,0),acc=pendingQuick[0].account;if(state.balances[acc]<total&&!confirm('Tổng chi lớn hơn số dư tài khoản. Vẫn lưu?'))return;state.balances[acc]-=total;state.tx.push(...pendingQuick);pendingQuick=[];document.getElementById('quickText').value='';closeModal();persist();showTab('transactions')}
+function closeModal(){document.getElementById('quickModal').classList.remove('show')}
+function base64(s){return btoa(unescape(encodeURIComponent(s)))}
+function saveFile(name,mime,text){const b64=base64(text);if(window.AndroidBridge&&AndroidBridge.saveFile){AndroidBridge.saveFile(name,mime,b64);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function backupJSON(){saveFile('be-kho-backup-'+today()+'.json','application/json',JSON.stringify(state,null,2))}
+function exportCSV(){const rows=[['date','type','amount','account','category','note'],...state.tx.map(t=>[t.date,t.type,t.amount,accountName(t.account),t.category,t.note])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');saveFile('be-kho-giao-dich-'+today()+'.csv','text/csv;charset=utf-8',csv)}
+function restoreJSON(){const f=document.getElementById('restoreFile').files[0];if(!f)return alert('Chọn file JSON trước.');if(!confirm('Khôi phục sẽ thay thế dữ liệu hiện tại. Mày đã sao lưu dữ liệu mới nhất chưa?'))return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed||typeof parsed!=='object'||!parsed.balances||!Array.isArray(parsed.tx))throw Error('File không đúng định dạng BỂ KHỔ.');state=migrate(parsed);persist();alert('Khôi phục dữ liệu thành công.')}catch(e){alert('Không thể khôi phục: '+e.message)}};reader.readAsText(f)}
 render();
 </script></body></html>
